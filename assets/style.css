@@ -1,0 +1,116 @@
+/* VOICE   차분하고 친절한 안내. 계산기처럼 바로 답을 준다
+   IDEA    결제 직전에 꺼내 보는 작은 안내 카드
+   PICTURE 업종 버튼과 큰 추천 금액, 도구 자체가 그림
+   COLOUR  Tipwell 초록 띠(#0D5C45) + 회백 바탕 + 크림 카드, 앱 시안과 같은 값
+   TYPE    Inter 본문, 숫자는 Space Grotesk. 한글은 시스템 글꼴
+   LAYOUT  초록 띠 아래로 도구 카드가 걸쳐 올라온다. 600px 아래에서는 한 줄로 쌓는다 */
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#F2F3F1, #101412);
+  --card: light-dark(#FFFCF6, #1A201C);
+  --ink: light-dark(#17191C, #ECEDEA);
+  --muted: light-dark(#5A5F63, #A9AFAB);
+  --line: light-dark(#DCE0DB, #2E3530);
+  --band: light-dark(#0D5C45, #0B3D2F);
+  --band-ink: #F3EEE4;
+  --band-sub: #C4DACF;
+  --accent: light-dark(#0D5C45, #86CBA9);
+  --sel-bg: light-dark(#17191C, #ECEDEA);
+  --sel-ink: light-dark(#F3EEE4, #17191C);
+  --tint: light-dark(#DDEBE3, #1E3A2F);
+  --gray: light-dark(#E5E8E4, #2A302C);
+  --note-bg: light-dark(#FBEBC8, #3A2F16);
+  --note-ink: light-dark(#7A4A00, #F1D9A4);
+  --sans: 'Inter', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', system-ui, sans-serif;
+  --num: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.55 var(--sans); overflow-x: clip; -webkit-text-size-adjust: 100%; }
+:lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
+a { color: inherit; }
+p { margin: 0; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-inline: max(20px, 4vw); }
+
+/* 초록 띠 */
+.band { background: var(--band); color: var(--band-ink); padding: 18px 0 64px; }
+.topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+.brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: 18px; letter-spacing: -0.01em; }
+.brand svg { flex: none; }
+.brand-note { font-weight: 500; font-size: 14px; color: var(--band-sub); }
+.langs { display: flex; gap: 4px; background: rgba(255, 255, 255, 0.1); border-radius: 999px; padding: 4px; }
+.langs a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; text-decoration: none; font-size: 14px; font-weight: 600; color: var(--band-sub); }
+.langs a[aria-current="page"] { background: var(--band-ink); color: #17191C; }
+.langs a:focus-visible, .brand:focus-visible { outline: 2px solid var(--band-ink); outline-offset: 2px; }
+h1 { margin: 36px 0 10px; font-size: clamp(32px, 5.2vw, 50px); line-height: 1.05; letter-spacing: -0.025em; font-weight: 700; text-wrap: balance; }
+.lead { font-size: 17px; color: var(--band-sub); max-width: 34em; text-wrap: pretty; }
+
+/* 도구 */
+.tool { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: 16px; margin-top: -36px; align-items: start; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: clamp(18px, 2.4vw, 26px); }
+.h-sm { margin: 0 0 12px; font-size: 15px; font-weight: 600; }
+.types { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.type { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 80px; padding: 10px 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); font: 600 13.5px/1.25 var(--sans); text-align: center; cursor: pointer; transition: background-color 0.12s, color 0.12s, border-color 0.12s; }
+.type:hover { border-color: var(--muted); }
+.type[aria-pressed="true"] { background: var(--sel-bg); color: var(--sel-ink); border-color: var(--sel-bg); }
+.type:focus-visible, .bill-field:focus-within, .signup input:focus-visible, .signup button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bill-label { display: block; margin-top: 20px; font-size: 15px; font-weight: 600; }
+.opt { color: var(--muted); font-weight: 500; }
+.bill-field { display: flex; align-items: center; gap: 6px; margin-top: 8px; height: 54px; padding: 0 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--ground); font: 600 20px var(--num); }
+.bill-field span { color: var(--muted); }
+.bill-field input { flex: 1; width: 100%; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; }
+.hint { margin-top: 8px; font-size: 13.5px; color: var(--muted); }
+
+/* 결과 */
+.result { display: flex; flex-direction: column; gap: 18px; }
+.lbl { font-size: 13px; font-weight: 600; color: var(--muted); }
+.res-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.range { margin-top: 2px; font: 600 clamp(34px, 5vw, 44px)/1.05 var(--num); letter-spacing: -0.03em; white-space: nowrap; }
+.must { flex: none; padding: 5px 11px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.must-expected { background: var(--sel-bg); color: var(--sel-ink); }
+.must-customary { background: var(--gray); color: var(--ink); }
+.must-optional { background: var(--tint); color: var(--accent); }
+.sug { padding: 16px; border-radius: 16px; background: var(--tint); }
+.sug .lbl { color: var(--accent); }
+.sug-amt { margin-top: 2px; font: 600 clamp(40px, 6.4vw, 56px)/1 var(--num); letter-spacing: -0.03em; color: var(--accent); white-space: nowrap; }
+.sug-sub { margin-top: 6px; font-size: 14.5px; text-wrap: pretty; }
+.total { margin-top: 6px; font-size: 14px; color: var(--muted); }
+.qa p + p { margin-top: 4px; }
+.note { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: var(--note-bg); color: var(--note-ink); font-size: 14px; line-height: 1.45; }
+.note svg { flex: none; width: 18px; height: 18px; margin-top: 1px; }
+.disclaimer { margin: 14px 4px 0; font-size: 13.5px; color: var(--muted); }
+
+/* 앱 소개 */
+.pitch { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin: 48px 0 0; padding: clamp(22px, 3vw, 34px); border-radius: 22px; background: var(--card); border: 1px solid var(--line); }
+.pitch:has(.signup:not([hidden])) { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); }
+.pitch h2 { margin: 0 0 8px; font-size: clamp(24px, 3.2vw, 32px); line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+.pitch > div > p { color: var(--muted); max-width: 36em; text-wrap: pretty; }
+.feats { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
+.feats li { display: flex; gap: 10px; align-items: flex-start; }
+.feats li::before { content: ''; flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: var(--accent); }
+.soon { margin-top: 18px; font-size: 14px; font-weight: 600; }
+.signup { align-self: center; display: grid; gap: 10px; }
+.signup label { font-weight: 600; }
+.signup .row { display: flex; flex-wrap: wrap; gap: 8px; }
+.signup input { flex: 1 1 200px; height: 50px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--ground); color: var(--ink); font: 16px var(--sans); }
+.signup button { flex: none; height: 50px; padding: 0 20px; border: 0; border-radius: 12px; background: var(--band); color: var(--band-ink); font: 600 16px var(--sans); cursor: pointer; }
+.signup button:disabled { opacity: 0.6; }
+.consent, .status { font-size: 13px; color: var(--muted); }
+.status:empty { display: none; }
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.foot { margin-top: 48px; padding: 22px 0 36px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); }
+
+@media (max-width: 760px) {
+  .tool, .pitch:has(.signup:not([hidden])) { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .band { padding-bottom: 56px; }
+  h1 { margin-top: 26px; }
+  .types { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .type { flex-direction: row; justify-content: flex-start; min-height: 52px; padding: 10px 12px; gap: 10px; text-align: left; }
+  .type svg { flex: none; }
+}
+@media (prefers-reduced-motion: reduce) { .type { transition: none; } }
