@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy · TipPace</title>
+<meta name="description" content="How the TipPace app handles your data: tips stay on your phone, receipt photos are read and not stored on our server.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2716%27 fill=%27%230D5C45%27/%3E%3Cpath d=%27M16 7v18M11.5 11.5h6.5a3.25 3.25 0 0 1 0 6.5h-4a3.25 3.25 0 0 0 0 6.5H20.5%27 fill=%27none%27 stroke=%27%23F3EEE4%27 stroke-width=%272.4%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<link rel="canonical" href="https://potato82.github.io/tipwell/privacy/">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .doc { max-width: 44em; margin-top: -36px; margin-bottom: 48px; }
+  .doc h2 { margin: 32px 0 8px; font-size: 20px; letter-spacing: -0.01em; }
+  .doc h2:first-child { margin-top: 0; }
+  .doc p, .doc li { color: var(--ink); text-wrap: pretty; }
+  .doc ul { padding-left: 1.2em; }
+  .doc li { margin: 4px 0; }
+  .doc a { color: var(--accent); }
+  .doc .summary { background: var(--tint); border-radius: 14px; padding: 14px 18px; margin: 0 0 8px; }
+  .doc .summary li { margin: 2px 0; }
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="../">
+        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#F3EEE4"/><path d="M16 7v18M11.5 11.5h6.5a3.25 3.25 0 0 1 0 6.5h-4a3.25 3.25 0 0 0 0 6.5H20.5" fill="none" stroke="#0D5C45" stroke-width="2.4" stroke-linecap="round"/></svg>
+        TipPace
+      </a>
+    </div>
+    <h1>Privacy Policy</h1>
+    <p class="lead">For the TipPace app on iPhone and Android. Last updated December 1, 2026.</p>
+  </div>
+</header>
+<main class="wrap">
+<article class="card doc">
+  <ul class="summary">
+    <li>No account, no ads, no analytics, no tracking.</li>
+    <li>Your tips, budget and settings stay on your phone.</li>
+    <li>Receipt photos you scan are sent to our server only to be read, and are not stored there.</li>
+  </ul>
+
+  <h2>What stays on your phone</h2>
+  <ul>
+    <li>Tip records, your monthly budget, settings and receipt photos are saved in the app’s storage on your phone. We don’t receive a copy.</li>
+    <li>Receipt photos are deleted automatically after 3 days by default. You can change this (don’t keep, 3 days, 30 days, or until you delete them). Photos you choose to keep stay until you delete them.</li>
+    <li>The home screen widget shows today’s numbers from the same data on your phone.</li>
+    <li>A tax export creates a file on your phone. It goes only where you choose to share it.</li>
+    <li>Your phone’s own backup (iCloud Backup or Google backup) may include this app’s data, depending on your phone settings. Apple or Google handles that backup under their terms.</li>
+  </ul>
+
+  <h2>Receipt scanning</h2>
+  <ul>
+    <li>When you scan a receipt, the photo is sent over an encrypted connection (HTTPS) to our scan server. The server passes it to Anthropic’s Claude API, which reads the items and totals, and sends the result back to your phone.</li>
+    <li>Our server does not save the photo or what was read from it. Both are discarded once the result is sent back.</li>
+    <li>Anthropic processes the photo as our service provider. Under Anthropic’s commercial terms, data sent through its API is not used to train its models. See <a href="https://www.anthropic.com/legal/privacy">Anthropic’s Privacy Policy</a>.</li>
+    <li>For each scan, the server records only technical figures: whether the reading worked, how long it took, how much AI processing it used, and which model was used. No photo, items, amounts or store names are recorded.</li>
+    <li>To prevent abuse, the server keeps your IP address and a random app ID (created on your phone and not linked to your name) in memory for about an hour to apply usage limits. The app server does not write them to disk. The hosting network may keep standard connection logs (such as IP address and time) for security.</li>
+    <li>The scan server is located in South Korea. Anthropic is located in the United States.</li>
+  </ul>
+
+  <h2>What we don’t do</h2>
+  <ul>
+    <li>We don’t sell or share your data for advertising.</li>
+    <li>We don’t use third-party analytics or ad SDKs.</li>
+    <li>We don’t access your location or contacts. The camera is used only when you take a receipt photo.</li>
+  </ul>
+
+  <h2>Your choices</h2>
+  <ul>
+    <li>You can delete any tip, or all of your data, in the app. Deleting the app removes its data from your phone (but not from any phone backups).</li>
+    <li>We don’t keep your tip data or photos on our server, so there is nothing for us to delete there. You can still contact us with any question.</li>
+  </ul>
+
+  <h2>Beta testing (TestFlight)</h2>
+  <p>If you test a beta version through Apple’s TestFlight, Apple shares with us the information described in <a href="https://www.apple.com/legal/privacy/data/en/test-flight/">TestFlight &amp; Privacy</a>, such as crash reports, device details and any feedback you send. We use it only to fix and improve the app.</p>
+
+  <h2>Children</h2>
+  <p>TipPace is not directed to children under 13, and we don’t knowingly collect information from them.</p>
+
+  <h2>Changes and contact</h2>
+  <p>If this policy changes, we will update this page and its date. Questions: <a href="mailto:potato82@naver.com">potato82@naver.com</a></p>
+</article>
+</main>
+</body>
+</html>
